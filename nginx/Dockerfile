@@ -9,8 +9,8 @@
 ARG NGINX_FROM_IMAGE=nginx:1.31.10-trixie
 FROM ${NGINX_FROM_IMAGE} AS builder
 
-# ngx_cache_purge 4.0.1
-ARG NGX_CACHE_PURGE_REF=4.0.1
+# ngx_cache_purge 4.0.2
+ARG NGX_CACHE_PURGE_REF=4.0.2
 ARG NGX_HEADERS_MORE_VERSION=0.39
 
 SHELL ["/bin/bash", "-exo", "pipefail", "-c"]
