@@ -77,7 +77,8 @@ mode_clean() {
     running || die "container $C is not running"
     step "Stopping harness nginx, php-fpm and delay proxy"
     rx sh -c "pkill -f 'delayproxy[.]py' || true
-              for pf in $D/ng/*/logs/nginx.pid; do [ -f \"\$pf\" ] && kill \"\$(cat \"\$pf\")\" 2>/dev/null || true; done
+              for pf in $D/ng/*/logs/nginx.pid $D/ng/*/logs/pb-nginx.pid; do [ -f \"\$pf\" ] && kill \"\$(cat \"\$pf\")\" 2>/dev/null || true; done
+              [ -f $D/stop-8081.sh ] && bash $D/stop-8081.sh 8081 || true
               [ -f /tmp/fpm.pid ] && kill \"\$(cat /tmp/fpm.pid)\" 2>/dev/null || true
               rm -rf /tmp/npp-cache /tmp/npp-other /tmp/npp-temp /tmp/fpm.sock /tmp/fpm.pid /tmp/fpm.log"
     ok "stopped"
