@@ -17,7 +17,9 @@ ENV LIBFUSE_VERSION=3.18.3 \
     BINDFS_VERSION=1.18.4 \
     SAFEXEC_VERSION=1.9.7-1 \
     SAFEXEC_RELEASE_TAG=v2.1.8 \
-    RIPGREP_VERSION=15.2.0
+    # https://github.com/BurntSushi/ripgrep/issues/3035
+    # Add --max-bytes flag to limit bytes per file
+    RIPGREP_VERSION=16.0.0
 
 # Set package URL's
 ENV FUSE_URL="https://github.com/libfuse/libfuse/releases/download/fuse-${LIBFUSE_VERSION}/fuse-${LIBFUSE_VERSION}.tar.gz" \
