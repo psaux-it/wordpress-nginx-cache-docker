@@ -1,9 +1,9 @@
 name: NPP Build and Push Docker Image
 
 on:
-  pull_request_target:
-    types:
-      - closed
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 env:
@@ -12,7 +12,6 @@ env:
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,8 +22,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.ref }}
 
       - name: Prepare environment file
         run: cp .env.example .env
